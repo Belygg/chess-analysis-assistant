@@ -6,7 +6,14 @@ in a floating panel.
 
 ## Why I built this
 
-This is a learning project. I wanted to try a few things I hadn't done before, all in one app:
+More and more of chess comes down to memorizing the right openings and knowing your endgame
+technique. That's hard to pick up on your own if you're new to the game, and the chess
+assistants that explain moves well usually need a subscription. I wanted a free tool that
+shows the best moves and explains *why* they work, for players who want to learn properly
+without paying for one.
+
+It's also a learning project for me. I built it to try out things I hadn't done before, all in
+one app:
 
 - **Computer vision:** finding a board anywhere on several monitors with different scaling
   (per-monitor DPI), and recognizing pieces with templates the app learns from the starting
@@ -20,7 +27,7 @@ This is a learning project. I wanted to try a few things I hadn't done before, a
 - **Desktop UI:** a click-through Qt overlay lined up to the pixel on the board (left out of
   screen capture, so the board reader never sees its own arrows), worker threads
   that drop stale results, global hotkeys, and Win32 window tweaks through ctypes.
-- **Shipping it:** tests with pytest, and a one-file installer built with PyInstaller + Inno Setup.
+- **Testing:** a pytest suite, with vision tests that run on synthetic boards.
 
 ## Fair play
 
@@ -92,7 +99,6 @@ chess_assistant/
   ui/        overlay, panel, hotkeys, worker threads, Win32 helpers
   tools/     analyze_fen, demo_board, test-data helpers
 tests/       pytest suite (vision tests use synthetic boards)
-packaging/   PyInstaller spec + Inno Setup script
 ```
 
 ## Tests
@@ -101,15 +107,6 @@ packaging/   PyInstaller spec + Inno Setup script
 pytest
 $env:RUN_LIVE=1; pytest   # also calls your local Ollama
 ```
-
-## Build an installer
-
-```powershell
-powershell -ExecutionPolicy Bypass -File packaging\build.ps1
-```
-Builds `%USERPROFILE%\chess-bot-build\ChessAssistantSetup.exe` (~150 MB) with Python, the
-app and Stockfish in it. Needs `pip install pyinstaller` in the venv and Inno Setup 6
-(`winget install JRSoftware.InnoSetup`).
 
 ## License
 
