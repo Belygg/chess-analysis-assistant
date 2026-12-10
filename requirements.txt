@@ -1,0 +1,9 @@
+mss
+opencv-python
+numpy
+chess
+PySide6
+ollama
+python-dotenv
+pynput
+pytest

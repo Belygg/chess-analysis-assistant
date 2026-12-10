@@ -1,0 +1,55 @@
+[engine]
+# Download Stockfish for Windows from https://stockfishchess.org/download/ and put the .exe path here.
+path = "C:/path/to/stockfish/stockfish-windows-x86-64-avx2.exe"
+threads = 8
+hash_mb = 256
+multipv = 4
+mode = "depth"          # "depth" or "time"
+depth = 20
+time_s = 1.5
+
+[classification]         # max win% loss for each label
+best = 0.0
+excellent = 2.0
+good = 5.0
+inaccuracy = 10.0
+mistake = 20.0           # above this → Blunder
+
+[vision]
+themes = ["chesscom_green", "lichess_brown"]
+recognizer = "template"  # later: "cnn"
+fps = 8
+stable_frames = 3                # same picture this many frames in a row before reading it
+min_square_confidence = 0.02     # gap between best and second-best piece guess per square
+
+[play]
+my_side = "bottom"               # analyse only for: "bottom" (the side at the bottom of the board,
+                                 # i.e. you), "white", "black" or "both"
+
+[panel]
+opacity = 0.88                   # 1.0 = solid; lower = more see-through
+width = 380
+height = 460
+
+[overlay]
+arrow_colors = ["#2ecc71", "#3498db", "#f1c40f", "#e67e22", "#9b59b6"]
+arrow_opacity = 0.75
+show_arrows = 4
+
+[llm]
+provider = "ollama"                    # local model via Ollama (free); templates if unavailable
+model = "qwen3:8b"                     # any model from ollama.com/library; app downloads it if missing
+base_url = "http://localhost:11434"    # Ollama's fixed local address
+timeout_s = 8                          # per explanation; the app warms the model up at startup
+keep_alive = "30m"                     # keep the model in GPU memory this long between requests
+max_tokens = 300
+auto_explain_top_n = 1
+cache_path = "data/explanations.sqlite"
+
+[hotkeys]
+toggle_overlay = "<ctrl>+<alt>+o"
+pause = "<ctrl>+<alt>+p"
+redetect = "<ctrl>+<alt>+r"
+flip = "<ctrl>+<alt>+f"
+toggle_side = "<ctrl>+<alt>+s"
+explain_selected = "<ctrl>+<alt>+e"

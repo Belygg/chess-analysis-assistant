@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.sqlite
+data/*.log*
+# piece templates learned from site artwork on first run
+chess_assistant/vision/themes/chesscom_green/
+chess_assistant/vision/themes/lichess_brown/
